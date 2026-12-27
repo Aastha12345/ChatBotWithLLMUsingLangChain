@@ -1,0 +1,32 @@
+langchain
+langchain-community
+langchain_docling
+langchain-core>=1.9.4
+langgraph
+requests
+certifi
+tavily-python ## search tool
+langchain-tavily
+python-dotenv>=1.0.0
+langchainhub
+streamlit
+langchain-groq
+langchain-ollama
+langsmith
+
+# Web scraping
+beautifulsoup4
+lxml
+docling-parse
+docling-ibm-models
+readability-lxml
+trafilatura
+torchvision
+torch
+docling-ibm-models[opencv-python-headless]
+
+# Prettify content, logging, and debugging
+rich>=13.7.0
+
+# Structuring of data
+pydantic
