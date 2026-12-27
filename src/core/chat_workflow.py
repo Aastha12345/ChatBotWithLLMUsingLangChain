@@ -63,8 +63,8 @@ print(get_last_message(ans1).content)
 # Now invoke again but the prev state should be the beginning point
 
 # get the last state and use it as input
-state_snapshot = workflow.get_state(config)
-recent_state = state_snapshot.values
+# state_snapshot = workflow.get_state(config)
+# recent_state = state_snapshot.values
 
 print("\n")
 # input = {"messages": recent_state["messages"] + [HumanMessage(content="Do you know my name. I told it to you")]}
