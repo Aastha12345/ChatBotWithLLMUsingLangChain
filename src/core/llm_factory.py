@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_ollama import ChatOllama
 
-
 def get_llm() -> BaseChatModel:
     
     os.environ["SSL_CERT_FILE"] = certifi.where()
