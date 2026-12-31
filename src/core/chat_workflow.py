@@ -1,19 +1,23 @@
+import sqlite3
 from typing_extensions import Annotated, TypedDict
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.message import add_messages
 from langchain_core.prompts.chat import (
     BaseMessage,
     HumanMessage
 )
 
+from langgraph.checkpoint.sqlite import SqliteSaver
 from .llm_factory import get_llm
 
 class State(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
-checkpointer = InMemorySaver()
+conn = sqlite3.connect("checkpoints.sqlite", check_same_thread=False)
+memory = SqliteSaver(conn)
+
 graph = StateGraph(State)
 llm = get_llm()
 
@@ -36,7 +40,7 @@ graph.add_edge("chat_node", END)
 
 
 # workflow = graph.compile()
-workflow = graph.compile(checkpointer=checkpointer)
+workflow = graph.compile(checkpointer=memory)
 
 
 """
